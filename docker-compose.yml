@@ -1,0 +1,18 @@
+name: starter-template
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: starter-template-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_DB: starter_template
+    ports:
+      - "5434:5432"
+    volumes:
+      - starter_template_data:/var/lib/postgresql/data
+
+volumes:
+  starter_template_data:
