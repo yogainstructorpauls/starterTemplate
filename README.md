@@ -1,14 +1,25 @@
-## instructions
-clone https://github.com/yogainstructorpauls/starterTemplate
-then do: cd my-app
-then run: npm install
-create a .env.local file and add your own configuration of the .env.example file
-start docker: docker compose up -d
-run database migrations: npx drizzle-kit migrate
-start the development server: npm run dev
+## Instructions
 
-if you change in db/schema.ts do: npx drizzle-kit generate
-and then: npx drizzle-kit migrate
+1. Clone the repository and install dependencies:
+git clone https://github.com/yogainstructorpauls/starterTemplate.git
+cd starterTemplate
+npm install
 
-generate you betterAuth secret with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"  
-then paste it into the .env.local here instead of the secret key BETTER_AUTH_SECRET="YOUR_SECRET_KEY"
+2. Create a `.env.local` file and add your own configuration based on `.env.example`.
+
+3. Generate your Better Auth secret:
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+Paste it into `.env.local` in place of `YOUR_SECRET_KEY`:
+BETTER_AUTH_SECRET="YOUR_SECRET_KEY"
+
+4. Verify your `DATABASE_URL` in `.env.local` matches your `docker-compose.yml`.
+
+5. Start Docker, run database migrations, and start the development server:
+docker compose up -d
+npx drizzle-kit migrate
+npm run dev
+
+### Database Schema Updates
+If you make changes to `db/schema.ts`, generate and apply the new migration:
+npx drizzle-kit generate
+npx drizzle-kit migrate
